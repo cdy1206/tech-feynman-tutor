@@ -8,7 +8,7 @@
 
 ```text
 tech-feynman-tutor/
-├── SKILL.md                             # v2.2 核心教学规范、无裸代码块与无裸表格铁律、自洽终章汇总与工程博客语态
+├── SKILL.md                             # v2.3 核心教学规范、无裸代码块与无裸表格铁律、问题/准则收束、跨讲契约一致性与工程博客语态
 ├── references/
 │   ├── doc-digest-playbook.md           # Mode B 原文诊断、1+N+M / ACT / 破案链 / 速查四类骨架与出题规范
 │   └── domain-visual-patterns.md        # 图/表/列表/公式出场时机、全景图保留完整连线规范与交互约束

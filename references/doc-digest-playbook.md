@@ -25,7 +25,7 @@ Before splitting or rewriting, inspect the source outline and decide **which str
 ## Spine 1 Deep Dive: `1 + N + M` (For System Architecture Chapters)
 
 ### Turn 1 (`1` · Macro Anchor, Minimal Tour & Architecture Panorama)
-1. **Opening Preview**: State chapter goal and plainly preview what Lecture 1 covers (plus the `1 + N + M` roadmap).
+1. **Problem-Hook Opening (`核心问题`)**: State chapter goal and pose the core architectural problem plainly; never emit draft roadmap placeholders (`1 + N + M` or `N · 模块`) or editor meta-notes into reader-facing text.
 2. **Concrete Failure Motivation**: Open with a concrete scenario (1–2 sentences) and show why the naive synchronous/monolithic approach fails (Before/After diagram + concise comparison table including *when NOT to over-engineer*).
 3. **Foundational Concepts Only (Two-Tier Terminology)**:
    - Unpack **Tier-1 global cornerstones** thoroughly (the few core concepts without which Lecture 1 cannot stand).
@@ -37,23 +37,23 @@ Before splitting or rewriting, inspect the source outline and decide **which str
 5. **Internal Module Map × Complete External Panorama**:
    - First give a **1–2 sentence plain face-check** for upcoming internal modules, external entities, and key artifacts (`checkpoint`, `trace`).
    - Show **one merged panorama diagram**: center hero box displays the **N core internal modules/stages** (numbered `1..N`, so Lectures `2..N+1` share one backbone), while external entities (`一实体一框`) retain **all labeled connecting arrows** (vivid solid for direct handoffs, muted dashed loop for downstream). Label sections factually (`第 k 讲 · <Capability>`)—never use theatrical labels like `"第 X 棒"`.
-   - Follow immediately with a **plain-speech numbered walkthrough using inline parenthetical glosses** (e.g., `run_id（相当于取餐凭据单号）`).
-6. **Closing & Handoff + Quiz**: Plain recap of what to remember + explicit explanation of **how Lecture 2 connects to Lecture 1** + 5–6 question quiz card.
+   - **Sober Anchor Walkthrough**: Use **one consistent anchor metaphor** (`受理单` / `受理前台`) throughout the plain-speech numbered walkthrough, breaking long multi-parenthetical sentences into crisp sub-points.
+6. **Principle Closing (`核心准则`) & Handoff + Quiz**: Elevate the takeaway into 1 transferable engineering rule (never a `"这一讲我们记住了什么"` checklist) + 1 forward question leading into Lecture 2 + 5–6 question quiz card.
 
 ### Turns 2..N+1 (`N` · Capability-Aligned Dissection)
-1. **Opening Coordinate + Preview**: Display the compact module/lecture progress bar highlighting the current lecture (`第 k 讲 · <Capability>`), explain in plain prose what the previous lecture built, and preview the concrete engineering problem this lecture solves.
+1. **Opening Coordinate + Problem Hook (`核心问题`)**: Display the compact `学习坐标` breadcrumb highlighting the current lecture (`第 k 讲 · <Capability>`), and open immediately with **1–2 sentences naming the concrete failure or tradeoff** this lecture solves (never repeat the previous lecture's closing lines).
 2. **Capability-Explicit Headings**: Name every `<h3>`/`<h4>` directly after the real endpoint, mechanism, or capability it teaches (`create_run 建单流程`、`get_run 查询逻辑`、`幂等防重`、`多租户隔离`、`双层错误码`) so readers can jump to any capability from the TOC without guessing behind generic labels like `"三道防线"` or `"只读三入口"`. Align these headings with the core hands-on capabilities verified at the end of the chapter.
-3. **Motivation & Term Definition Before Code (Engineering-Blog Unfolding)**:
-   - Follow Anthropic / OpenAI / Google engineering-blog order for every mechanism: **(a) Concrete failure or user scenario → (b) Formal term definition from scratch (even if Lecture 1 gave a 1-line gloss, explicitly state what it means literally and why it is needed) → (c) Implementation code (with causal comments) → (d) Edge-case & failure verification**.
-   - **Never drop naked code blocks, tables, prompts, or commands** (`<h4>` → `<pre>`/`<table>`/`<ol>`). Always write 2–4 framing sentences first explaining why the block/table exists, how columns/categories are organized, and what distinction or caveat to watch for.
-   - **No Misplaced Chapter Catalogs Mid-Stream**: Keep `N` lecture wrap-ups scoped to comparing and contrasting *this* lecture's own mechanisms (e.g., when to call `get_run` vs. `events` vs. `trace`, or `cancel` vs. `resume`). Do **not** dump half-baked "full-chapter 6-endpoint + 8-requirement pointer tables" at the end of a middle `N` lecture before `M` assembly/verification—chapter-wide handbooks belong at the chapter end.
+3. **Motivation, Unpack & Code/SQL Consistency Before & After Code**:
+   - Follow Anthropic / OpenAI / Google engineering-blog order for every mechanism: **(a) Concrete failure or scenario → (b) Formal term definition & consistent glossary → (c) Valid runnable implementation (no `//` inside JSON, clean `>=`) → (d) Unpack non-obvious code/DDL choices (`UNIQUE` multiple `NULL`s, MVCC cost, `ROLLBACK + SELECT`, `FOR UPDATE`) & edge cases**.
+   - **Never drop naked code blocks, tables, prompts, or commands** (`<h4>` → `<pre>`/`<table>`/`<ol>`). Always write 2–4 framing sentences first explaining why the block/table exists, how columns/categories are organized, and what distinction or caveat to watch for. Group `>= 4` repetitive DDLs into **2–3 representative patterns + 1 full reference table**.
+   - **No Duplicate Middle Summaries**: Keep `N` lecture wrap-ups scoped and sharp; never dump chapter-wide handbooks or redundant multi-table recaps before `M`.
 4. **Natural Unit Grammar (NO Mechanical 6-Step Formula)**: Choose the flow that fits each unit's nature:
    - *Contract / Boundary* → Counter-example breaks → boundary rule → concrete sample pass vs. reject.
    - *Control Flow / State* → Trigger → legal vs. forbidden paths (diagram) → concurrency/side-effect danger.
    - *Selection / Tradeoff* → Conflict scenario → multi-dimensional table → when to pick each option.
    - *Syntax / Carrier* → 1-line translation → 5–15 line snippet → role in the whole.
    - *Performance / Capacity* → Bottleneck → visual → estimation formula with real numbers plugged in.
-5. **Closing & Handoff + Quiz**: Recap key takeaways + explain how this capability connects to the next lecture + 5–6 question quiz card.
+5. **Closing (`核心准则`) & Handoff + Quiz**: Distill 1 transferable architectural rule + 1 crisp forward problem connecting to the next lecture + 5–6 question quiz card.
 
 ### Closing Turns (`M` = 1–3 · Directory Assembly, Tradeoffs & Verification)
 Split `M` into 1–3 comfortable turns depending on density, keeping titles sober and factual (no dramatic words like `"合体"`, `"回头审视"`, `"站在边界深看"`):
@@ -83,8 +83,9 @@ Split `M` into 1–3 comfortable turns depending on density, keeping titles sobe
 2. **Noise Triage & Sober Engineering Tone**:
    - Delete AI clichés (`在当今大模型时代…`), repetitive summaries, and 300-word bloated stories.
    - **Never use third-person commentary** (`原文提到… / 作者写了…`).
-   - **Never invent exaggerated slang, puns, scary nicknames, or theatrical metaphors**: ban `"雪崩坑"`, `"神兽"`, `"炸裂"`, as well as awkward pseudo-literary engineering phrases like `"合体"`, `"回头审视"`, `"站在第 X 章边界深看"`, `"第 X 棒"`, `"大管家"`, `"现在每条都有着落了"`. Aim for the calm, direct, peer-to-peer clarity of Anthropic, OpenAI, Google, Kimi, and DeepSeek engineering blogs—real technical names plus clear, self-contained reasoning (never bare slogans or directory-pointer tables).
-   - Ban corporate buzzwords (`抓手`, `底座`, `赋能`, `颗粒度`, `闭环`, `拉通`, `本身`).
+   - **Never invent exaggerated slang, puns, scary nicknames, or theatrical metaphors**: ban `"一把梭"`, `"硬上"`, `"谁背锅"`, `"保命"`, `"最要命"`, `"偷懒"`, `"懒汉"`, `"撑爆"`, `"雪崩坑"`, `"神兽"`, `"炸裂"`, as well as awkward phrasing (`"合体"`, `"回头审视"`, `"站在第 X 章边界深看"`, `"第 X 棒"`, `"大管家"`), leaked outline numbers (`"17.1"`, `"13.1"`, `"2.5"`), and editorial self-notes.
+   - Lock **one canonical glossary** per series (`Run / 工单 / 租户 / 断点快照 / 事件流水 / 审计日志`) and ban corporate buzzwords (`抓手`, `底座`, `赋能`, `颗粒度`, `闭环`, `拉通`, `本身`).
+   - **Cross-Lecture Consistency Sweep**: Before declaring done, verify valid JSON (zero `//`), exact enum names (`waiting_for_user`, never `waiting`), matching HTTP/error schemas across chapters, and SQL-to-index alignment.
 3. **Micro-Traces Over Bloated Metaphors**: Replace long restaurant/library stories with a 3-item concrete technical trace or a `<= 15`-word analogy.
 4. **Notation / Estimation Bridge**: Whenever formulas or dense metrics appear, introduce a compact symbol/estimation table and **plug in concrete real numbers** (e.g., 70B BF16 memory breakdown).
 5. **Per-Part Quizzes (`5–6` Single-Choice Questions) & Self-Check Consolidation**:

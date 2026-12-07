@@ -8,7 +8,7 @@ description: >-
   diagrams, minimal code/estimation math, and per-part interactive A/B/C/D quizzes.
 ---
 
-# Tech Feynman Tutor (v2.2)
+# Tech Feynman Tutor (v2.3)
 
 Turn dense, fragmented, or bloated technical material into clear, high-signal engineering lessons across **LLMs (大模型)**, **Backend Systems (后端)**, **AI Agents (Agent)**, and **Distributed Training / Infra**—written in the calm, direct, problem-first tone of top engineering blogs (Anthropic, OpenAI, Google, Kimi, DeepSeek).
 
@@ -46,11 +46,11 @@ Use when the user asks to learn a standalone concept without source documents. B
 
 ## Hard Style Rules (All Modes)
 
-### 1. Opening Preview & Closing Handoff (Mandatory on EVERY Lecture, Including Lecture 1)
-- **Opening (1–2 sentences)**: State where this lecture sits in the chapter map (plus what the previous lecture set up, if `>= 2`) and **plainly preview what this lecture will cover and solve**.
-- **Closing（「结语与交接下一讲」）**:
-  1. **Plain Recap**: Summarize in plain speech what this lecture covered and **what concrete takeaways/mental anchors the learner should keep in mind**.
-  2. **Explicit Handoff**: Explain **how the next lecture connects to this one and why it naturally comes next** (or hand off to the next chapter on the final lecture).
+### 1. Problem-Hook Openings & Principle-Elevated Closings (All Lectures)
+- **Opening (`核心问题`)**: On lectures `>= 2`, keep a single-line `学习坐标` breadcrumb, then open straight with **1–2 crisp sentences stating the real engineering failure or design tension** this lecture solves. **Never** write boilerplate `本讲内容预告：上一讲做了…这一讲①②③` that repeats the previous closing or the H3 TOC.
+- **Closing (`核心准则` + `下一讲引出`)**:
+  1. **Transferable Principle**: **Never** repeat a `这一讲我们记住了什么` checklist summarizing table/function names. Elevate the lesson into **1 reusable architectural principle** (why this boundary/tradeoff works across systems).
+  2. **Forward Tension Handoff**: End with **1 concrete unanswered question** pointing to the next lecture (without summarizing everything already previewed there).
 
 ### 2. Ditch Mechanical 6-Step Templates — Match Unit Grammar to Content Type
 Do **not** force every sub-component through the same 6-step checklist or invent fake option-comparison tables when no real engineering tradeoff exists. Write each unit by its natural type:
@@ -60,17 +60,18 @@ Do **not** force every sub-component through the same 6-step checklist or invent
 - **Syntax / Physical Carrier** (Decorators, `StrEnum`, file layout): 1-line plain translation → 5–15 line before/after snippet → role in the whole.
 - **Performance / Capacity** (KV cache, memory/latency): Where the bottleneck hits → visual/timeline → **back-of-the-envelope estimation formula + plug in real numbers** (skip abstract math derivations unless the topic genuinely requires them).
 
-### 3. Plain Engineering Prose, Terminology & Anti-Exaggeration
-- **First-Person Mentor Voice**: Never write third-person commentary like `"原文提到… / 作者这里写了…"`.
-- **Unpack Before Using (Even After Lecture 1)**: If Lecture 1 only gave a 1-line preview of a term, the later lecture that teaches it must still formally explain *what the word literally means and why it exists* before jumping into code or diagrams. Never drop terms like `联调`, `幂等`, `多租户`, or `上线防线` unexplained.
-- **Parenthetical Plain Glosses**: Keep real technical names in headings and code, and add brief, natural parenthetical glosses where helpful (e.g., `run_id（受理单号）`, `checkpoint（断点存档）`).
-- **Sober Tone (Ban Awkward & Exaggerated Phrasing)**:
-  - Never coin puns, hyperbolic slang, or scary nicknames (`雪崩坑`, `神兽`, `炸裂`). Describe failures factually (`并发请求串行排队导致超时`).
-  - Avoid awkward or dramatic wording (`站在边界深看`, `内部合体`, `回头审视`, `第 X 棒`, `大管家`, `现在每条都有着落`). Write headings and transitions the way Anthropic/OpenAI/Google engineering blogs do: direct, concrete, and unforced.
-  - Ban corporate filler (`抓手`, `底座`, `赋能`, `闭环`, `拉通`, `本身`).
-- **Actionable Headings, No Naked Code, and No Naked Tables**: Name section headings after the real capability or endpoint being built (not vague umbrellas like `"三道防线"` alone). Never place `<pre>` code blocks, `<table>` reference grids, prompts, or commands directly under a heading/diagram without 2–4 sentences of context explaining grouping, how to read them, when to use which option, and caveats.
-- **No Hollow Directory-Pointer Summaries Mid-Chapter**: Do not drop half-baked chapter catalogs (`概念 | 一句话 | 详见第X讲`) into middle lectures; place complete, self-contained summaries (definition bridge + mechanism + when/caveats) in the **final chapter wrap-up lecture** only.
-- **Defer Heavy Specs Out of Lecture 1**: Do not dump exhaustive rule lists (e.g., 8 design rules) or full endpoint catalogs into Lecture 1 before the learner knows the underlying mechanisms. Use 1 minimal flow in Lecture 1 and unveil detailed lists when the relevant lectures arrive.
+### 3. Plain Engineering Prose, Consistent Glossary & Code Harmony
+- **First-Person Mentor Voice**: Never write third-person commentary or editorial self-notes (`原文提到… / 作者写了… / 源文档 §18… / 下表刻意不写成…`) or leave outline placeholders (`1 / N / M`, `13.x`, `17.x`, `2.5`) in final text.
+- **Unpack Before Using & Explain Non-Obvious DDL/Code**: Even if Lecture 1 gave a 1-line gloss, formally define new concepts before code. After non-trivial code or DDL, briefly explain *why* non-obvious details exist (`response.status_code` override, `NULL`-allowing `UNIQUE` keys, nullable columns, Postgres MVCC cost, concurrency `ROLLBACK + SELECT` or `FOR UPDATE` locking).
+- **Single Anchor Metaphor & Canonical Glossary**: Pick **1–2 consistent anchor metaphors** per chapter (e.g., `受理单 + 受理前台`) and stick to them—never stack clashing metaphors (`挂号单 + 取餐凭证 + 纸条箱 + 灶台`) in the same section. Lock **one canonical Chinese+English term** per concept (`Run` vs `工单`, `租户 / org_id`, `断点快照`, `事件流水`, `审计日志`) and never abbreviate enum identifiers (`waiting_for_user` ≠ `waiting`).
+- **Sober Causal Prose (Ban Slang, Preachiness & Buzzwords)**:
+  - Never use hyperbolic slang or scolding (`一把梭`, `硬上`, `谁背锅`, `保命`, `最要命`, `偷懒`, `懒汉`, `撑爆`, `雪崩坑`, `神兽`, `必须/务必/千万不要/铁律` spam). State causal engineering consequences factually instead.
+  - Ban awkward/stagey phrasing (`站在边界深看`, `内部合体`, `回头审视`, `第 X 棒`, `大管家`) and corporate buzzwords (`抓手`, `底座`, `赋能`, `闭环`, `拉通`, `本身`).
+  - Keep paragraphs tight (`<= 45` words per sentence where possible; split multi-parenthetical marathons into numbered points).
+- **Skeleton Highlight + Cross-Lecture Contract Consistency**:
+  - For `>= 4` repetitive DDLs or `>= 5` SQL queries, split queries by consumption role and highlight **2–3 representative pattern DDLs** in code, consolidating the full inventory into a scannable pattern-grouped reference table.
+  - Verify **zero cross-lecture contradictions**: valid JSON (no `//` comments), unescaped entities (`>=`, never `&amp;gt;=`), consistent status codes (`201` / `422` vs `400`), aligned exception wrappers (`AppError`), matching schema fields (`input_hash`, `step_index`), and SQL `WHERE` conditions aligned with declared leftmost-prefix indexes.
+- **Actionable Headings, No Naked Blocks, and Deferred Specs**: Name headings directly after capabilities/endpoints; always frame `<pre>`/`<table>`/`<ol>` with 2–4 prose sentences; keep middle summaries tight without duplicate tables (`N` vs `M`), and place full self-contained handbooks at the chapter end (`M`).
 
 ### 4. Visuals, Formulas, Tables vs. Lists, and Quizzes
 Full diagram matrix and element-timing rules are in [domain-visual-patterns.md](./references/domain-visual-patterns.md). Key non-negotiables:
@@ -92,5 +93,5 @@ Full diagram matrix and element-timing rules are in [domain-visual-patterns.md](
 - [ ] **Right Spine (`Step 0`)**: Did I pick `1 + N + M`, `DataTrace / ACT`, `Detective Loop`, `Toolbox/Index`, or `Preserve Strong Spine` based on the material—instead of forcing one rigid template?
 - [ ] **Lecture 1 Restraint & Clear Middle Motives**: Are exhaustive checklists deferred out of Lecture 1, and does every middle section open with *why this capability/endpoint is needed* and define every newly expanded term (`幂等`, `多租户`, `联调`, etc.) before code?
 - [ ] **No Naked Blocks/Tables & Actionable Headings**: Does every code block, table, prompt, or command sit under an explanatory lead-in (telling the reader why it is grouped that way, how to read it, and caveats), and can learners find core capabilities straight from headings?
-- [ ] **Sober Blog Tone + Openings & Handoffs**: Does **every** lecture have a clear preview opening and plain recap+handoff closing, with zero `"原文提到..."`, zero awkward/theatrical metaphors (`合体 / 审视 / 站在边界 / 着落`), zero exaggerated slang (`雪崩坑`), and zero buzzwords?
-- [ ] **Self-Contained Chapter Wrap-Up, Crisp PNGs & Quiz**: Are full-chapter consolidations placed at chapter end with complete definitions + logical bridges + when/caveats (not mid-chapter directory-pointer stubs), diagrams inspected via `read_file`, conceptual checks paired with clear answers, and 5–6 scoped quiz questions per lecture?
+- [ ] **Sober Tone, Single Metaphor & Problem/Principle Framing**: Does every lecture open with a crisp `核心问题` hook and close with an elevated `核心准则` + forward handoff (zero `记住了什么` boilerplate), stick to 1–2 consistent metaphors and one canonical glossary, and stay free of slang (`一把梭 / 保命 / 偷懒`), stagey wording, leaked outline numbers (`1/N/M`, `17.x`, `2.5`), and buzzwords?
+- [ ] **Cross-Lecture Consistency, Scale Math & Quiz**: Are JSON snippets valid (no `//`), entities clean, error contracts (`AppError`/`422`/`201`) & field names (`input_hash`, `step_index`) consistent across chapters, SQL queries aligned with index prefixes, DDL mechanics & daily-scale math (`10万/天 × N`) unpacked, diagrams inspected via `read_file`, and 5–6 scoped quiz questions attached?

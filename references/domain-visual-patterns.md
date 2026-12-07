@@ -48,7 +48,7 @@ Human brains absorb hard engineering fastest in one direction:
 | Content Pattern | Best Diagram Type | Visual Guardrails |
 | :--- | :--- | :--- |
 | **1. Before / After Timeline Contrast** | **Dual-Lane Comparison** (`Sync vs Async`, `TRL vs verl`, `Padding vs Varlen`) | Same concrete sample or workload on top vs. bottom; highlight exact bottleneck eliminated. |
-| **2. Data Gate / Shape Mutation** | **Concrete Data-Flow Pipeline** (`T-9527` through Schema gates; `[B, T, D]` flow) | Trace **ONE real concrete sample** left-to-right across gates with exact side exits (`422`); never dump field docs in boxes. |
+| **2. Data Gate / Write Fan-Out** | **Concrete Sample Breakdown / Flow Pipeline** (`T-9527` across Schema gates or `1 Run -> 47 rows` fan-out across 8 tables) | Trace **ONE real concrete sample** left-to-right with exact proportions/exits (`53% events`, `422`) + optional daily-scale strip (`10万/天 × 47 = 470万行`); never dump field docs in boxes. |
 | **3. Lifecycle & Forbidden Transitions** | **State Diagram with Guardrails** | Dashed groups for active vs. terminal; mark **forbidden jumps** with dashed red `✕` edges (`running ✕→ cancelled`). |
 | **4. Multi-Actor Async Handoff** | **Sequence Diagram** | Vertical lifelines + numbered horizontal arrows (`1..N`) whenever `>= 3` actors coordinate asynchronously. |
 | **5. System Boundary & Panorama** | **Hero Internal Module Spine + Complete External Loop** | Center hero box shows **internal `N` modules/stages (`1..N`)**; **every external entity gets its own box** and **all direct solid & downstream dashed arrows stay connected and labeled**—never drop external edges into a disconnected grid. |
