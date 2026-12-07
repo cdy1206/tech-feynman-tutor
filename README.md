@@ -8,7 +8,7 @@
 
 ```text
 tech-feynman-tutor/
-├── SKILL.md                             # v2.0 核心教学规范、4 类形态路由与每讲开头/收尾铁律
+├── SKILL.md                             # v2.1 核心教学规范、直白工程博客语态、4 类形态路由与每讲开头/收尾铁律
 ├── references/
 │   ├── doc-digest-playbook.md           # Mode B 原文诊断、1+N+M / ACT / 破案链 / 速查四类骨架与出题规范
 │   └── domain-visual-patterns.md        # 图/表/列表/公式出场时机、全景图保留完整连线规范与交互约束
