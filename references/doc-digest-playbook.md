@@ -25,7 +25,7 @@ Before splitting or rewriting, inspect the source outline and decide **which str
 ## Spine 1 Deep Dive: `1 + N + M` (For System Architecture Chapters)
 
 ### Turn 1 (`1` · Macro Anchor, Minimal Tour & Architecture Panorama)
-1. **Problem-Hook Opening (`核心问题`)**: State chapter goal and pose the core architectural problem plainly; never emit draft roadmap placeholders (`1 + N + M` or `N · 模块`) or editor meta-notes into reader-facing text.
+1. **Problem-Hook Opening (`核心问题`) & Dual-Path Hint**: State chapter goal and pose the core architectural problem plainly; optionally include a 2-line **Audit vs. Hands-On reading hint** in Lecture 1's roadmap (without spoiling downstream specs). Never emit draft roadmap placeholders (`1 + N + M` or `N · 模块`) or editor meta-notes into reader-facing text.
 2. **Concrete Failure Motivation**: Open with a concrete scenario (1–2 sentences) and show why the naive synchronous/monolithic approach fails (Before/After diagram + concise comparison table including *when NOT to over-engineer*).
 3. **Foundational Concepts Only (Two-Tier Terminology)**:
    - Unpack **Tier-1 global cornerstones** thoroughly (the few core concepts without which Lecture 1 cannot stand).
@@ -43,8 +43,9 @@ Before splitting or rewriting, inspect the source outline and decide **which str
 ### Turns 2..N+1 (`N` · Capability-Aligned Dissection)
 1. **Opening Coordinate + Problem Hook (`核心问题`)**: Display the compact `学习坐标` breadcrumb highlighting the current lecture (`第 k 讲 · <Capability>`), and open immediately with **1–2 sentences naming the concrete failure or tradeoff** this lecture solves (never repeat the previous lecture's closing lines).
 2. **Capability-Explicit Headings**: Name every `<h3>`/`<h4>` directly after the real endpoint, mechanism, or capability it teaches (`create_run 建单流程`、`get_run 查询逻辑`、`幂等防重`、`多租户隔离`、`双层错误码`) so readers can jump to any capability from the TOC without guessing behind generic labels like `"三道防线"` or `"只读三入口"`. Align these headings with the core hands-on capabilities verified at the end of the chapter.
-3. **Motivation, Unpack & Code/SQL Consistency Before & After Code**:
-   - Follow Anthropic / OpenAI / Google engineering-blog order for every mechanism: **(a) Concrete failure or scenario → (b) Formal term definition & consistent glossary → (c) Valid runnable implementation (no `//` inside JSON, clean `>=`) → (d) Unpack non-obvious code/DDL choices (`UNIQUE` multiple `NULL`s, MVCC cost, `ROLLBACK + SELECT`, `FOR UPDATE`) & edge cases**.
+3. **Motivation, Dummy-First, Unpack & Code/SQL Consistency**:
+   - Follow this high-signal rhythm for every mechanism: **(a) Concrete failure or escalating error trace (`Failure 1 → 2 → 3`) → (b) Short 10-word punchline + formal term definition & consistent glossary → (c) Dummy-First raw minimal implementation (with a 1-line teaching simplification disclaimer) before swapping in frameworks (`Celery` / `SQLAlchemy` / `LangGraph`) → (d) Valid runnable implementation (no `//` inside JSON, clean `>=`) & non-obvious DDL/edge-case unpacking (`UNIQUE` multiple `NULL`s, MVCC cost, `ROLLBACK + SELECT`, `FOR UPDATE`)**.
+   - At counter-intuitive moments, insert 1 crisp **Inline Reader Q&A Interrupt** (`> **Q**: … / > **A**: …`) to resolve immediate reader doubts on the spot.
    - **Never drop naked code blocks, tables, prompts, or commands** (`<h4>` → `<pre>`/`<table>`/`<ol>`). Always write 2–4 framing sentences first explaining why the block/table exists, how columns/categories are organized, and what distinction or caveat to watch for. Group `>= 4` repetitive DDLs into **2–3 representative patterns + 1 full reference table**.
    - **No Duplicate Middle Summaries**: Keep `N` lecture wrap-ups scoped and sharp; never dump chapter-wide handbooks or redundant multi-table recaps before `M`.
 4. **Natural Unit Grammar (NO Mechanical 6-Step Formula)**: Choose the flow that fits each unit's nature:
@@ -80,17 +81,17 @@ Split `M` into 1–3 comfortable turns depending on density, keeping titles sobe
 ## 5-Pass Noise Filtering & Quiz Rules
 
 1. **Extract Spine**: Map every source section to `[Title] → 1 question it answers → core takeaway`. Surface buried conclusions to the top and flag missing prerequisites (`[前置补全]`) right before they are needed.
-2. **Noise Triage & Sober Engineering Tone**:
-   - Delete AI clichés (`在当今大模型时代…`), repetitive summaries, and 300-word bloated stories.
-   - **Never use third-person commentary** (`原文提到… / 作者写了…`).
-   - **Never invent exaggerated slang, puns, scary nicknames, or theatrical metaphors**: ban `"一把梭"`, `"硬上"`, `"谁背锅"`, `"保命"`, `"最要命"`, `"偷懒"`, `"懒汉"`, `"撑爆"`, `"雪崩坑"`, `"神兽"`, `"炸裂"`, as well as awkward phrasing (`"合体"`, `"回头审视"`, `"站在第 X 章边界深看"`, `"第 X 棒"`, `"大管家"`), leaked outline numbers (`"17.1"`, `"13.1"`, `"2.5"`), and editorial self-notes.
-   - Lock **one canonical glossary** per series (`Run / 工单 / 租户 / 断点快照 / 事件流水 / 审计日志`) and ban corporate buzzwords (`抓手`, `底座`, `赋能`, `颗粒度`, `闭环`, `拉通`, `本身`).
-   - **Cross-Lecture Consistency Sweep**: Before declaring done, verify valid JSON (zero `//`), exact enum names (`waiting_for_user`, never `waiting`), matching HTTP/error schemas across chapters, and SQL-to-index alignment.
+2. **Noise Triage, Fact Fidelity & Context-Aware Anti-AI Editing (Humanizer-zh Synthesis)**:
+   - **Preserve Facts & Certainty Degrees First**: Never invent names, numbers, logs, or benchmarks to sound concrete; never strengthen `"可能 / 估算 / 计划"` into `"确定 / 实测 / 已完成"`; explicitly mark back-of-the-envelope numbers as hypothetical scenarios. Leave already natural sentences intact (allow no-op edits).
+   - **Context Clues Over Blind Wordlists**: Delete AI clichés (`在当今大模型时代…`), repetitive summaries, 300-word bloated stories, third-person commentary (`原文提到… / 作者写了…`), hyperbolic slang (`一把梭 / 硬上 / 谁背锅 / 保命 / 最要命 / 偷懒 / 懒汉 / 撑爆 / 雪崩坑 / 神兽`), and stagey wording (`合体 / 回头审视 / 第 X 棒 / 大管家`). Cut empty buzzwords (`抓手 / 底座 / 赋能 / 拉通 / 闭环管理`), while **keeping** genuine domain terms (`闭环反馈控制`) and functional connectors (`首先 / 其次 / 不过`).
+   - **Cleanse 8 Chinese Anti-AI Micro-Syntax Traps**: Cut fake binary contrasts (`不仅 X，更是 Y`), run-up throats (`接下来让我们深入看看…`), first-sentence heading echoes (`### 幂等` + `"本节介绍幂等"`), forced triads & 4-char synonym stacks, `进行 + 动词`, cascading `的` modifiers, overused `——` cliffhangers, `彰显了…` status elevation, decorative bolding on ordinary nouns, and chat residue (`好问题！`).
+   - **Cross-Lecture Consistency Sweep**: Lock **one canonical glossary** per series (`Run / 工单 / 租户 / 断点快照 / 事件流水 / 审计日志`); verify valid JSON (zero `//`), exact enum names (`waiting_for_user`, never `waiting`), matching HTTP/error schemas across chapters, and SQL-to-index alignment.
 3. **Micro-Traces Over Bloated Metaphors**: Replace long restaurant/library stories with a 3-item concrete technical trace or a `<= 15`-word analogy.
 4. **Notation / Estimation Bridge**: Whenever formulas or dense metrics appear, introduce a compact symbol/estimation table and **plug in concrete real numbers** (e.g., 70B BF16 memory breakdown).
-5. **Per-Part Quizzes (`5–6` Single-Choice Questions) & Self-Check Consolidation**:
+5. **Per-Part Quizzes (`5–6` Single-Choice Questions) & Per-Option Feedback**:
    - Place solvable source questions **verbatim** at the exact lecture where that concept is mastered.
    - Convert high-value end-of-chapter conceptual self-check items into interactive single-choice questions inside the closing `通关测验` instead of dumping unanswered prose checklists.
    - Add interviewer-style scenario/failure questions to reach **5–6 total** per lecture (strictly zero spoilers for later lectures).
+   - **Per-Option Diagnostic Feedback (HF Style)**: Give each choice (`A/B/C/D`) its own 1-sentence `explain` (`opts` with `[letter, text, explain]` or `opt_exp` map) so clicking a wrong option immediately names that exact trap without spoiling the right answer—never rely on generic `"再想想"` prompts alone.
    - **In Chat**: Embed via `generative_ui` (`write_file` + `<agent-embed>`, 2-card tabs, `<= 450px` tall).
    - **In Feishu Cloud Docs**: Export as self-contained `<html5-block path="@./...html"/>` per `lark-doc-xml-extended-blocks.md` (`html-box-height-mode="auto"` + fixed-height scrollable `.quiz-shell` container so expanding answers never clip; inline CSS/JS with zero external CDN dependencies).
