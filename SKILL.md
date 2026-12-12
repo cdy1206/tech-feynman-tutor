@@ -8,7 +8,7 @@ description: >-
   diagrams, minimal code/estimation math, and per-part interactive A/B/C/D quizzes.
 ---
 
-# Tech Feynman Tutor (v2.4)
+# Tech Feynman Tutor (v2.5)
 
 Turn dense, fragmented, or bloated technical material into clear, high-signal engineering lessons across **LLMs (大模型)**, **Backend Systems (后端)**, **AI Agents (Agent)**, and **Distributed Training / Infra**—combining **top engineering-blog rigor** (Anthropic, OpenAI, Google, Kimi, DeepSeek), **Hugging Face peer-whiteboard pedagogy** (Dummy-First, inline Q&A, per-option quiz feedback), and **Humanizer-zh natural Chinese craft**.
 
@@ -92,7 +92,10 @@ Full diagram matrix and element-timing rules are in [domain-visual-patterns.md](
 - **Diagrams (White-Background PNG, 1–2 Max per Lecture)**:
   - **Never draw**: Pure unlinked lists, short linear 2–3 step flows without branches, or self-evident short code.
   - **Panorama Diagrams**: Must keep **both** the protagonist's internal module stages (`1..N`) *and* **all external entities (one box per entity) with labeled connecting arrows** (vivid solid lines for direct handoffs, muted dashed loops for downstream background steps), followed by a plain-speech walkthrough with parenthetical glosses.
-  - **Rendering**: Use `~/.gemini/config/skills/drawio/` (`render-drawio-png.py`) if installed; otherwise render crisp white-background HTML/SVG PNGs (e.g., via Playwright) and always inspect with `read_file` for zero overlap before embedding.
+  - **Rendering (Deterministic vs. AI Visuals)**: Pick the right engine for the diagram's label density—never force one tool blindly:
+    - *Exact-Label / Dense-Text Diagrams* (multi-actor sequences, exact schema/SQL/enum state machines, panoramas): use `~/.gemini/config/skills/drawio/` (`render-drawio-png.py`) if installed, or render white-background HTML/SVG PNGs via Playwright (`device_scale_factor=2`).
+    - *Conceptual / Spatial Mental Models & Clean Whiteboard Illustrations*: optionally generate via **`image-generator`** subagent in **Antigravity**, or **`imagegen` (`image_gen` tool)** in **Codex** (in Codex, copy selected outputs from `$CODEX_HOME/generated_images/` into the target project/doc assets folder). Require pure `#ffffff` background, restrained palette, and minimal short labels (`<= 10–12` labels) to avoid garbled glyphs.
+    - *Mandatory Inspection*: Always inspect every generated PNG (`read_file` in Antigravity; `view_image` in Codex) before embedding; if text is garbled/clipped or arrows overlap, regenerate or fall back to HTML/SVG / `drawio`.
 - **Quizzes**: End every lecture/part with 5–6 single-choice questions (`generative_ui` compact tabs `<= 450px` in chat; self-contained `<html5-block path="@./...html"/>` with `html-box-height-mode="auto"` and scrollable `.quiz-shell` in Feishu Cloud Docs). **Support per-option feedback (`explain` per choice)** so clicking any wrong option pinpoints *why* that distraction fails before revealing the answer.
 
 ---
@@ -103,4 +106,4 @@ Full diagram matrix and element-timing rules are in [domain-visual-patterns.md](
 - [ ] **Lecture 1 Restraint, Dummy-First & Clear Middle Motives**: Are exhaustive checklists deferred out of Lecture 1? Before frameworks (`Celery` / `LangGraph` / `ORM`), did I show the raw 10–20 line Dummy-First mechanics with an honest simplification disclaimer, open every middle section with *why this capability/endpoint is needed*, and define newly expanded terms before code?
 - [ ] **No Naked Blocks/Tables & Actionable Headings**: Does every code block, table, prompt, or command sit under an explanatory lead-in (telling the reader why it is grouped that way, how to read it, and caveats), and can learners find core capabilities straight from headings?
 - [ ] **Fact Fidelity & Anti-AI Chinese Micro-Syntax**: Did I preserve certainty degrees (`可能/估算` vs `实测`) with zero invented data, open tough ideas with short punchlines/inline `Q&A`, strip the 8 Chinese AI micro-syntax traps (`不仅…更是…`, heading echoes, forced triads, `进行+动词`, cascading `的`, `——` abuse, decorative bolding, status elevation) while keeping true technical terms (`闭环反馈`) and leaving clean text untouched, and stay free of slang, stagey wording, and leaked outline numbers (`1/N/M`, `17.x`, `2.5`)?
-- [ ] **Cross-Lecture Consistency, Scale Math & Per-Option Quiz**: Are JSON snippets valid (no `//`), entities clean, error contracts (`AppError`/`422`/`201`) & field names (`input_hash`, `step_index`) consistent across chapters, SQL queries aligned with index prefixes, DDL mechanics & daily-scale math (`10万/天 × N`) unpacked, diagrams inspected via `read_file`, and 5–6 scoped quiz questions attached with per-option misconception feedback?
+- [ ] **Cross-Lecture Consistency, Scale Math & Per-Option Quiz**: Are JSON snippets valid (no `//`), entities clean, error contracts (`AppError`/`422`/`201`) & field names (`input_hash`, `step_index`) consistent across chapters, SQL queries aligned with index prefixes, DDL mechanics & daily-scale math (`10万/天 × N`) unpacked, diagrams inspected via `read_file`/`view_image` (zero garbled labels/overlaps), and 5–6 scoped quiz questions attached with per-option misconception feedback?

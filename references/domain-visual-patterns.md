@@ -64,9 +64,12 @@ Human brains absorb hard engineering fastest in one direction:
 2. **Box Text Hard Cap**: Short title + `<= 12`-char tag/phrase (or concise 1-line desc in panorama cards). Move paragraphs to prose/tables.
 3. **25–35% Breathing Space**: Generous margins (`>= 24px`) and wide arrow corridors (`>= 75px`) when arrows carry text pills so labels never touch borders.
 4. **Restrained Palette**: Pure `#ffffff` background; neutral slate (`#f8fafc` / `#cbd5e1`) for secondary entities; **1 hero blue** (`#2563eb`) for the protagonist and direct handoffs, plus minimal semantic red/green only for error/pass markers.
-5. **Render & Self-Inspect**:
-   - Use `~/.gemini/config/skills/drawio/scripts/mermaid-to-drawio.js` + `render-drawio-png.py` when `drawio` is installed; otherwise render clean white-background HTML/SVG PNGs via Playwright (`device_scale_factor=2`).
-   - **Always inspect every generated PNG with `read_file`** before embedding to confirm zero overlapping arrows, zero clipped text, and crisp contrast.
+5. **Engine Selection & Self-Inspect**:
+   - **Deterministic Engine (`drawio` / HTML-SVG via Playwright)**: Best when exact code/API/enum spellings, dense `1..N` panorama boxes, or precise multi-actor sequence arrows are required. Use `~/.gemini/config/skills/drawio/scripts/mermaid-to-drawio.js` + `render-drawio-png.py` when `drawio` is installed; otherwise render clean white-background HTML/SVG PNGs via Playwright (`device_scale_factor=2`).
+   - **AI Image Generation (`image-generator` in Antigravity / `imagegen` `image_gen` in Codex)**: Great for **spatial mental models, hardware/memory topology intuition** (e.g., GPU VRAM breakdown, Prefill vs. Decode bottleneck, DP/TP/FSDP placement), **clean editorial whiteboard diagrams**, and **conceptual Before/After contrasts** where visual hierarchy matters more than verbatim code strings.
+     - *Antigravity*: invoke the `image-generator` subagent with an explicit brief (pure `#ffffff` background, restrained slate + `#2563eb` hero blue palette, `25–35%` whitespace, flat editorial diagram style—no dark neon/3D clutter, short exact labels).
+     - *Codex*: use the built-in `imagegen` skill / `image_gen` tool (CLI fallback `scripts/image_gen.py` only when explicitly requested). When embedding into a project or doc, copy the chosen PNG from `$CODEX_HOME/generated_images/` into the target assets directory rather than referencing `$CODEX_HOME` directly.
+   - **Always Self-Inspect Before Embedding**: Inspect every generated PNG (`read_file` in Antigravity; `view_image` in Codex) to confirm zero misspelled/garbled text, zero overlapping arrows, zero clipped labels, and crisp contrast. If an AI-generated diagram garbles labels, simplify labels and regenerate once—or fall back immediately to deterministic HTML/SVG / `drawio`.
 
 ---
 
